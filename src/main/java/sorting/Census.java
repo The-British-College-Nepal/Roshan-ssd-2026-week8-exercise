@@ -7,10 +7,10 @@ import java.util.Comparator;
 import java.util.List;
 
 /**
- * Census class managing a list of {@link Person} instances.
+ * Census class managing a list of Person instances.
  *
  * Task 1 (Issue #1): Collection and counting methods.
- * Task 2 (Issue #2): Sorting methods using Comparators.
+ * Task 2 (Issue #3): Comparator sorting methods.
  *
  * @author mdixon (adapted for SSD 2026 by Sudan Pudasaini)
  */
@@ -19,9 +19,9 @@ public class Census {
     private final List<Person> people = new ArrayList<>();
 
     /**
-     * Adds a person to the census if the person is not null.
+     * Adds a person if the person is not null.
      *
-     * @param person the person to add
+     * @param person person to add
      */
     public void addPerson(Person person) {
         if (person != null) {
@@ -32,8 +32,8 @@ public class Census {
     /**
      * Removes a person from the census.
      *
-     * @param person the person to remove
-     * @return true if the person was removed, otherwise false
+     * @param person person to remove
+     * @return true if removed, otherwise false
      */
     public boolean removePerson(Person person) {
         return people.remove(person);
@@ -42,14 +42,14 @@ public class Census {
     /**
      * Returns an unmodifiable view of the people list.
      *
-     * @return unmodifiable list of people
+     * @return unmodifiable list
      */
     public List<Person> getPeople() {
         return Collections.unmodifiableList(people);
     }
 
     /**
-     * Counts the total number of people.
+     * Counts all people.
      *
      * @return total number of people
      */
@@ -58,7 +58,7 @@ public class Census {
     }
 
     /**
-     * Counts all male people.
+     * Counts all males.
      *
      * @return number of males
      */
@@ -75,7 +75,7 @@ public class Census {
     }
 
     /**
-     * Counts all female people.
+     * Counts all females.
      *
      * @return number of females
      */
@@ -92,13 +92,16 @@ public class Census {
 
     /**
      * Sorts people by height in ascending order.
+     * Uses a lambda expression.
      */
     public void sortOnHeight() {
-        people.sort(Comparator.comparingDouble(Person::getHeight));
+        people.sort((p1, p2) ->
+                Integer.compare(p1.getHeight(), p2.getHeight()));
     }
 
     /**
-     * Sorts people by gender using Boolean comparison.
+     * Sorts people by gender.
+     * Female (false) comes before male (true).
      */
     public void sortOnGender() {
         people.sort((p1, p2) ->
@@ -106,7 +109,7 @@ public class Census {
     }
 
     /**
-     * Returns a formatted representation of the census.
+     * Returns formatted census information.
      *
      * @return census details
      */
